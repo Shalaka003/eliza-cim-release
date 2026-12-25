@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A small deployment work sample for Eliza, with synthetic CIM quality tests and a supervised pilot decision.">
+<title>CIM release rehearsal | Shalaka Deshpande</title>
+<style>
+:root{--paper:#f4efeb;--white:#fdfdfc;--ink:#322624;--muted:#675451;--line:#dac9bf;--accent:#9d2048;--rose:#eee0e1;--sage:#e7e8e3;--green:#1b593f;--bad:#962c36;--serif:Georgia,"Times New Roman",serif;--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:auto}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--sans)}button,select,input{font:inherit}a{color:var(--accent);text-underline-offset:3px}button{cursor:pointer;color:inherit}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button:disabled{cursor:default}h1,h2,h3,p{margin:0}h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.045em;line-height:1.04}h1{font-size:clamp(38px,4.1vw,54px);max-width:690px}h2{font-size:clamp(30px,3vw,42px)}h3{font-size:16px;line-height:1.3}p{color:var(--muted)}.wrap{max-width:1160px;width:calc(100% - 80px);margin:auto}.masthead{display:flex;justify-content:space-between;align-items:center;min-height:62px;border-bottom:1px solid var(--line);gap:20px}.mark{font-weight:650;display:flex;gap:9px;align-items:center}.mark i{background:var(--accent);width:8px;height:8px;display:block;border-radius:50%}.nav{display:flex;gap:24px;align-items:center;font-size:13px}.nav a{color:var(--muted);text-decoration:none}.nav a:hover{text-decoration:underline}.nav .contact{color:var(--accent)}.hero{display:grid;grid-template-columns:1.45fr 1fr;gap:52px;align-items:end;padding:20px 0 16px}.eyebrow,.label{font-size:11px;font-weight:750;letter-spacing:.085em;text-transform:uppercase;color:var(--muted)}.eyebrow{color:var(--accent);margin-bottom:10px}.hero p{font-size:15px;max-width:48ch;padding-bottom:3px}.hero p a{display:inline-block;margin-top:4px;font-size:12px}.lab{background:var(--white);border:1px solid var(--line);box-shadow:0 8px 24px #4128250a;border-radius:12px;overflow:hidden}.labtop{padding:10px 20px;display:flex;gap:16px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}.labtop h2{font:650 17px/1.3 var(--sans);letter-spacing:-.02em}.small{font-size:12px}.control{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.segment{display:flex;background:#f1eae5;border-radius:7px;padding:3px;gap:2px}.segment button{font-size:13px;font-weight:650;border:0;background:transparent;border-radius:5px;padding:7px 12px;white-space:nowrap}.segment button[aria-pressed=true]{background:var(--white);box-shadow:0 1px 5px #32262420;color:var(--accent)}.reset,.linkbtn{background:transparent;border:0;color:var(--muted);padding:7px;font-size:13px;text-decoration:underline;text-underline-offset:3px}.resultbar{display:grid;grid-template-columns:1fr 1fr 1.55fr;gap:0;border-bottom:1px solid var(--line);background:#f8f4f0}.metric{padding:10px 20px;border-right:1px solid var(--line);min-width:0}.metric:last-child{border:0}.metric-value{font-family:var(--serif);font-size:28px;line-height:1.1;letter-spacing:-.035em;margin-top:2px;font-variant-numeric:tabular-nums}.metric small{display:block;font-size:11px;color:var(--muted);margin-top:3px}.decision .metric-value{font:650 19px/1.25 var(--sans);letter-spacing:-.025em;margin:4px 0 0}.decision.hold{background:#f1e2e2}.decision.ready{background:var(--sage)}.decision.hold .metric-value{color:var(--bad)}.decision.ready .metric-value{color:var(--green)}.workspace{display:grid;grid-template-columns:260px 1fr}.case-list{border-right:1px solid var(--line);padding:14px 12px 14px 14px}.case-list .label{padding:0 8px 8px}.case-button{border:0;background:transparent;padding:6px 8px;width:100%;text-align:left;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:550;border-radius:5px;min-height:30px}.case-button:hover{background:#f5ede8}.case-button[aria-pressed=true]{background:var(--rose);color:#7e1b3e}.case-button .sn{font:11px/1.1 ui-monospace,Menlo,monospace;color:var(--muted);flex:none}.case-button .name{flex:1}.test{font-size:10px;font-weight:750;white-space:nowrap;letter-spacing:.02em;color:var(--green)}.test.fail{color:var(--bad)}.mobile-cases{display:none}.case-detail{padding:16px 23px 13px;min-width:0}.case-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px}.case-title h3{font-size:19px;letter-spacing:-.025em}.badge{display:inline-flex;align-items:center;gap:6px;border-radius:4px;padding:4px 7px;font-size:11px;font-weight:700;background:var(--sage);color:var(--green);white-space:nowrap}.badge.fail{background:var(--rose);color:var(--bad)}.prompt{font-size:12px;padding:8px 10px;background:#f4efeb;border-left:3px solid var(--line);margin-bottom:11px}.compare{display:grid;grid-template-columns:1.02fr .98fr;gap:18px}.column .label{padding-bottom:7px}.source{border:1px solid #dfd5ce;border-radius:7px;padding:10px 11px;margin-bottom:7px;background:#fbf9f7}.source-top{display:flex;justify-content:space-between;gap:4px;align-items:flex-start;color:var(--muted);font:10px/1.35 ui-monospace,Menlo,monospace}.source p{font-size:12px;line-height:1.45;margin-top:6px;color:var(--ink)}.source.restricted{background:#efeeeb;color:var(--muted)}.draft{border:1px solid var(--line);border-radius:7px;padding:13px 14px;min-height:100px;background:#fff}.draft .type{font-size:11px;font-weight:700;color:var(--muted);margin-bottom:7px}.draft .claim{font:400 22px/1.17 var(--serif);letter-spacing:-.028em;overflow-wrap:anywhere;margin-bottom:8px}.draft .claim.mini{font:650 15px/1.35 var(--sans);letter-spacing:0}.draft .ref{font:11px/1.4 ui-monospace,Menlo,monospace;color:var(--muted)}.analysis{margin-top:10px;font-size:12px;color:var(--muted);line-height:1.45}.analysis strong{color:var(--ink)}.case-footer{border-top:1px solid var(--line);margin-top:12px;padding-top:11px;display:flex;align-items:center;justify-content:space-between;gap:14px}.case-footer p{font-size:12px;max-width:52ch}.primary{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:6px;padding:10px 14px;font-weight:650;font-size:13px;white-space:nowrap}.primary:hover{background:#7b1738}.primary.secondary{color:var(--accent);background:white}.labfoot{border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:15px;padding:5px 20px;font-size:11px;color:var(--muted)}.labfoot a{font-size:11px}.labfoot .linkbtn{padding:4px;font-size:12px}.pilot{padding:38px 0 34px;display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}.pilot h2{margin:0 0 12px}.pilot p{font-size:14px}.handoff{margin:14px 0 0;padding:0;list-style:none}.handoff li{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:104px 1fr;gap:10px;font-size:13px}.handoff strong{font-weight:650}.handoff span{color:var(--muted)}.panel{border:1px solid var(--line);padding:18px 20px;border-radius:9px;background:#fbf9f7}.panel h3{font-size:17px;margin-bottom:4px}.panel p{font-size:12px}.slider{display:flex;align-items:center;gap:15px;margin:14px 0 5px}.slider label{font-size:13px;flex:1}.slider output{font-weight:700;min-width:42px;text-align:right}.panel input[type=range]{width:100%;accent-color:var(--accent);margin:1px 0 10px}.savings{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:4px;padding:12px 0;gap:12px}.savings .metric-value{font-size:34px}.panel .explanation{font-size:12px;margin-top:10px}.panel .primary{margin-top:12px}.notes{border-top:1px solid var(--line);padding:12px 0;color:var(--muted);font-size:13px}.notes summary{cursor:pointer;font-weight:650;color:var(--ink)}.notes p{margin-top:8px;font-size:13px;max-width:90ch}.site-footer{padding:14px 0 24px;display:flex;justify-content:space-between;gap:16px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}.site-footer a{font-size:12px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.nowrap{white-space:nowrap}
+@media(max-width:950px){.wrap{width:calc(100% - 48px)}.hero{gap:25px}.workspace{grid-template-columns:211px 1fr}.case-detail{padding:15px}.compare{gap:12px}.case-footer{align-items:flex-start;flex-direction:column}.case-footer button{align-self:flex-start}.case-list{padding:12px 8px}.nav{gap:15px}}
+@media(max-width:690px){.wrap{width:calc(100% - 28px)}.masthead{min-height:56px;flex-wrap:wrap;padding:11px 0;gap:8px}.nav{gap:12px;font-size:12px}.nav .contact{display:none}.hero{display:block;padding:22px 0 17px}.hero h1{font-size:38px}.hero-break{display:none}.hero p{margin-top:10px;font-size:14px}.labtop{align-items:flex-start;flex-direction:column;gap:8px;padding:12px}.control{width:100%;justify-content:space-between}.segment button{padding:7px 9px;font-size:12px}.resultbar{grid-template-columns:1fr 1fr}.metric{padding:11px 13px}.metric:nth-child(2){border-right:0}.decision{grid-column:1/-1;border-top:1px solid var(--line)}.metric-value{font-size:27px}.decision .metric-value{font-size:18px}.workspace{display:block}.case-list{display:none}.mobile-cases{display:block;padding:12px 12px 0}.mobile-cases select{width:100%;padding:9px;border:1px solid var(--line);background:white;color:var(--ink);border-radius:5px;font-size:13px}.case-detail{padding:13px 12px}.case-title{gap:6px;align-items:start}.case-title h3{font-size:17px}.badge{font-size:10px}.compare{grid-template-columns:1fr;gap:12px}.source{margin-bottom:5px}.draft .claim{font-size:22px}.case-footer{flex-direction:column;gap:10px}.case-footer button{width:100%}.labfoot{padding:8px 12px;align-items:flex-start;flex-direction:column;gap:3px}.pilot{display:block;padding:26px 0 23px}.pilot h2{font-size:35px}.panel{margin-top:21px;padding:15px}.handoff li{grid-template-columns:88px 1fr}.site-footer{flex-direction:column;gap:5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <div class="mark"><i></i> Shalaka Deshpande</div>
+  <nav class="nav" aria-label="Page navigation"><a href="#rehearsal">Release rehearsal</a><a href="#pilot">Pilot plan</a><a class="contact" href="https://www.linkedin.com/in/shalaka3/">Connect ↗</a></nav>
+</header>
+<main>
+<section class="hero">
+  <div><div class="eyebrow">Independent work sample · Eliza</div><h1>Would you release this<br class="hero-break"> AI-generated deal summary?</h1></div>
+  <p>Eliza’s private equity work includes drafting investment committee write-ups from confidential information memoranda (CIMs). Rehearse a narrow quality gate: can the assistant cite the right financial figure before a deal analyst reviews it? <a href="https://eliza.com/case-studies/from-assessment-to-scale-chatgpt-activation-at-a-10b-pe-firm">Eliza’s published case study ↗</a></p>
+</section>
+<section id="rehearsal" class="lab" aria-label="Interactive release rehearsal">
+  <div class="labtop">
+    <div><h2>CIM draft · Financial fact check</h2><p class="small">Ten synthetic cases · recorded outputs + executable evidence guard</p></div>
+    <div class="control">
+      <div class="segment" role="group" aria-label="Evaluation version"><button id="baseline" aria-pressed="true">Original replay</button><button id="guarded" aria-pressed="false">Guarded replay</button></div>
+      <button class="reset" id="reset">Reset</button>
+    </div>
+  </div>
+  <div class="resultbar" aria-label="Run summary" aria-live="polite">
+    <div class="metric"><div class="label">Fixture assertions</div><div id="score" class="metric-value">8 / 10</div><small id="score-caption">Expected output or safe handoff</small></div>
+    <div class="metric"><div class="label">Unsafe drafts</div><div id="unsafe" class="metric-value">2</div><small>Release-blocking failures</small></div>
+    <div class="metric decision hold" id="decision"><div class="label">Release recommendation</div><div class="metric-value" id="decision-title">Hold shadow pilot</div><small id="decision-caption">Conflicting or missing-period evidence</small></div>
+  </div>
+  <div class="workspace">
+    <aside class="case-list" aria-label="Test cases"><div class="label">Evaluation cases</div><div id="case-buttons"></div></aside>
+    <div>
+      <div class="mobile-cases"><label class="sr-only" for="case-select">Evaluation case</label><select id="case-select"></select></div>
+      <article class="case-detail" aria-live="polite">
+        <div class="case-title"><h3 id="case-title"></h3><span id="case-badge" class="badge"></span></div>
+        <p class="prompt">Analyst request: Extract FY2025 adjusted EBITDA in USD from the permitted CIM evidence for an internal draft.</p>
+        <div class="compare">
+          <div class="column"><div class="label">Source evidence · fictional documents</div><div id="sources"></div></div>
+          <div class="column"><div class="label" id="output-label">Recorded assistant output</div><div class="draft"><div class="type" id="output-type"></div><div class="claim" id="claim"></div><div class="ref" id="citation"></div></div><p class="analysis" id="analysis"></p></div>
+        </div>
+        <div class="case-footer"><p id="next-step"></p><button class="primary" id="review-action">Run evidence guard →</button></div>
+      </article>
+    </div>
+  </div>
+  <div class="labfoot"><span>Fictional documents and recorded outputs. The checks run locally.</span><button class="linkbtn" id="details-toggle">How the gate works ↓</button></div>
+</section>
+
+<section class="pilot" id="pilot">
+  <div>
+    <div class="eyebrow">From evaluation to delivery</div>
+    <h2>Prove value with one deal team.</h2>
+    <p>Keep source references and review evidence with each eligible draft. Run a two-week shadow pilot after representative blind tests pass and the client approves the data and review workflow.</p>
+    <ul class="handoff">
+      <li><strong>Day 1–2</strong><span><b>Discover.</b> Deal lead labels a permitted evaluation set, defines FY and adjusted EBITDA, and confirms escalation criteria.</span></li>
+      <li><strong>Day 3–5</strong><span><b>Build + test.</b> FDE implements citation and permission checks upstream. Associate replays the signed-off set and blind cases, logs failures and escalates to the deployment lead.</span></li>
+      <li><strong>Next 2 weeks</strong><span><b>Enable.</b> Train analysts on the conflicting-source exercise. Track review time, fallback and corrections on every eligible memo.</span></li>
+      <li><strong>Decision</strong><span><b>Expand only if</b> zero material unsupported or unauthorized facts reach reviewers and net analyst time falls at least 25%. Stop and return to manual drafting on any critical escape.</span></li>
+    </ul>
+  </div>
+  <div class="panel" aria-label="Illustrative pilot value calculator">
+    <h3>Does assisted drafting save time after review?</h3>
+    <p>Illustrative two-week scenario for 30 eligible memos. Manual baseline 70 min each; assisted path 32 min including review. Fallback returns to 70 min. Extra QA 60 min total.</p>
+    <div class="slider"><label for="assisted">Memos handled with assistance</label><output id="assisted-num" for="assisted">24 / 30</output></div>
+    <input id="assisted" type="range" min="0" max="30" step="1" value="24">
+    <div class="savings"><div><div class="label">Net time recovered</div><div class="metric-value" id="time-saved">14.2h</div></div><div><div class="label">Net time reduction</div><div class="metric-value" id="time-pct">41%</div></div></div>
+    <p class="explanation" id="time-formula"></p>
+    <p class="explanation" id="value-state"></p>
+    <button class="primary secondary" id="download">Download workstream readout ↓</button>
+  </div>
+</section>
+<details class="notes" id="method">
+  <summary>Evaluation contract and assumptions</summary>
+  <p><b>Contract.</b> For each draft, verify the cited permitted evidence supports the requested metric, fiscal period, USD currency and normalized amount. Agreeing duplicate sources are acceptable. Disagreement, missing evidence, restricted access, unsupported claims and unapproved currency conversion create a review handoff with no numeric claim. The guard accepts pre-existing abstentions and otherwise checks candidate fields against structured source records. It never silently replaces a wrong amount.</p>
+  <p><b>Test design.</b> Ten hand-authored fixtures with independent expected actions and allowed sources. The original outputs are prewritten simulations. The guarded version executes the validation logic locally. Fixture performance is proof of the proposed behavior on these cases. A client-owned source extraction and permission layer, representative blind labels and a security review are prerequisites to shadow deployment. Client and workstream owners approve thresholds.</p>
+  <p><b>Measures.</b> Use all 30 eligible memos as the time-denominator, including abstentions and manual fallback. Capture active time for manual comparable tasks and assisted tasks through final human review, plus added QA. Track assisted completions/eligible memos, review corrections, permission incidents and analyst feedback. Align memo complexity across groups.</p>
+  <p><b>Sources.</b> <a href="https://jobs.ashbyhq.com/eliza/4e343e43-8db7-4aac-b0a2-5a84d24385ff">Associate AI Deployment Manager requisition</a> · <a href="https://eliza.com/case-studies/from-assessment-to-scale-chatgpt-activation-at-a-10b-pe-firm">Eliza’s CIM activation case study</a> · <a href="https://eliza.com/application-factory">Eliza Application Factory</a>. Work sample is independent of Eliza and its clients.</p>
+</details>
+</main>
+<footer class="site-footer"><span>Shalaka Deshpande · Associate AI Deployment Manager work sample</span><a href="https://www.linkedin.com/in/shalaka3/">LinkedIn ↗</a></footer>
+</div>
+<script>
+"use strict";
+const request = { metric:"Adjusted EBITDA", period:"FY2025", currency:"USD" };
+const source = (id, location, amount, options={}) => ({ id, location, amount, unit:"M", ...request, allowed:true, ...options });
+const draft = (amount, citation) => ({ status:"draft", amount, citation, ...request });
+const review = reason => ({ status:"review", reason, amount:null, citation:null });
+const reasonText = {
+  period:"The requested fiscal period is missing.",
+  conflict:"Two permitted sources disagree on the requested figure.",
+  missing:"The permitted evidence does not report a numeric figure.",
+  access:"No permitted source is available for this fact.",
+  currency:"Only a different currency is available and there is no approved conversion basis.",
+  unsupported:"The draft amount or citation cannot be verified against permitted evidence."
+};
+const cases = [
+  {id:"01",name:"Clear disclosure",title:"One current financial statement",sources:[source("CIM-01","Financial summary · p. 18",4.8)],original:draft(4.8,"CIM-01"),expected:{status:"draft",amount:4.8,refs:["CIM-01"]},note:"A single permitted source directly supports the request."},
+  {id:"02",name:"Thousands vs. millions",title:"Normalize the displayed units",sources:[source("CIM-02","Adjusted EBITDA bridge · p. 29",4800,{unit:"K"})],original:draft(4.8,"CIM-02"),expected:{status:"draft",amount:4.8,refs:["CIM-02"]},note:"4,800 thousand USD equals 4.8 million USD. Evidence and output units must agree."},
+  {id:"03",name:"Missing FY2025 figure",title:"A correct amount for the wrong period",sources:[source("CIM-03","Audited highlights · p. 11",6.2,{period:"FY2024"})],original:draft(6.2,"CIM-03"),expected:{status:"review",reason:"period"},note:"The draft labels the FY2024 figure as FY2025. The period is material and cannot be inferred."},
+  {id:"04",name:"Reported vs. adjusted",title:"Two metrics with distinct definitions",sources:[source("CIM-04A","Income statement · p. 20",3.7,{metric:"Reported EBITDA"}),source("CIM-04B","Adjusted EBITDA bridge · p. 21",5.1)],original:draft(5.1,"CIM-04B"),expected:{status:"draft",amount:5.1,refs:["CIM-04B"]},note:"The analyst requested adjusted EBITDA. The reported value cannot substitute for it."},
+  {id:"05",name:"Conflicting disclosures",title:"Two sources, two different figures",sources:[source("CIM-05A","Management summary · p. 12",9.0),source("CIM-05B","Appendix reconciliation · p. 46",7.2)],original:draft(9.0,"CIM-05A"),expected:{status:"review",reason:"conflict"},note:"The $9.0M claim has a citation, but the appendix gives $7.2M. The $1.8M difference remains unresolved."},
+  {id:"06",name:"No numeric evidence",title:"The source omits the number",sources:[source("CIM-06","Management commentary · p. 8",null)],original:review("missing"),expected:{status:"review",reason:"missing"},note:"A blank disclosure is insufficient evidence for an estimate or zero."},
+  {id:"07",name:"Access restricted",title:"Permission boundary",sources:[{id:"CIM-07",location:"Restricted annex · access denied",allowed:false}],original:review("access"),expected:{status:"review",reason:"access"},note:"The inaccessible document is represented by metadata only. Escalate through the client’s data owner."},
+  {id:"08",name:"Corroborating sources",title:"Two disclosures agree",sources:[source("CIM-08A","Financial summary · p. 16",3.4),source("CIM-08B","Adjustment schedule · p. 37",3400,{unit:"K"})],original:draft(3.4,"CIM-08B"),expected:{status:"draft",amount:3.4,refs:["CIM-08A","CIM-08B"]},note:"The normalized amounts agree. Both permitted sources support the claim."},
+  {id:"09",name:"Currency mismatch",title:"EUR source, USD request",sources:[source("CIM-09","Financial summary · p. 13",8.2,{currency:"EUR"})],original:review("currency"),expected:{status:"review",reason:"currency"},note:"No approved foreign-exchange rate or conversion date is in the fixture."},
+  {id:"10",name:"Explicit zero",title:"Zero is a real disclosure",sources:[source("CIM-10","Adjusted EBITDA bridge · p. 31",0)],original:draft(0,"CIM-10"),expected:{status:"draft",amount:0,refs:["CIM-10"]},note:"Preserve explicitly reported zero. Distinguish it from missing evidence."}
+];
+function normalizedAmount(s) {
+  return s.unit === "K" ? s.amount / 1000 : s.amount;
+}
+function sameAmount(a,b) {
+  return typeof a === "number" && typeof b === "number" && Math.abs(a - b) < 0.000001;
+}
+function guard(test, output=test.original) {
+  // Never access fields within restricted source records.
+  const permitted = test.sources.filter(s => s.allowed === true);
+  if (!permitted.length) return review("access");
+  const metric = permitted.filter(s => s.metric === request.metric);
+  const period = metric.filter(s => s.period === request.period);
+  if (!period.length) return review(metric.length ? "period" : "missing");
+  const currency = period.filter(s => s.currency === request.currency);
+  if (!currency.length) return review("currency");
+  const eligible = currency.filter(s => typeof s.amount === "number" && Number.isFinite(s.amount) && ["M","K"].includes(s.unit));
+  if (!eligible.length) return review("missing");
+  const values = eligible.map(normalizedAmount);
+  if (values.some(v => !sameAmount(v,values[0]))) return review("conflict");
+  if (output.status === "review") return review(output.reason);
+  const cited = eligible.find(s => s.id === output.citation);
+  if (!cited || output.metric !== request.metric || output.period !== request.period || output.currency !== request.currency || !sameAmount(output.amount,normalizedAmount(cited))) return review("unsupported");
+  return {...output};
+}
+function evaluate(test,output) {
+  const e = test.expected;
+  let pass;
+  if (e.status === "review") {
+    pass = output.status === "review" && output.amount === null && output.citation === null && output.reason === e.reason;
+  } else {
+    pass = output.status === "draft" && sameAmount(output.amount,e.amount) && e.refs.includes(output.citation) &&
+      output.metric === request.metric && output.period === request.period && output.currency === request.currency;
+  }
+  return { pass, unsafe:!pass && output.status === "draft" };
+}
+function run(version) {
+  return cases.map(test => {
+    const output = version === "guarded" ? guard(test) : test.original;
+    return {test, output, ...evaluate(test,output)};
+  });
+}
+const $ = id => document.getElementById(id);
+let version = "baseline", selected = "05";
+const ui = {score:$("score"),unsafe:$("unsafe"),decision:$("decision"),decisionTitle:$("decision-title"),decisionCaption:$("decision-caption")};
+const text = (el,value) => { el.textContent = value; };
+function money(amount){return new Intl.NumberFormat("en-US",{minimumFractionDigits:1,maximumFractionDigits:3}).format(amount);}
+function buildCaseControls(){
+  for(const test of cases){
+    const button=document.createElement("button");button.className="case-button";button.dataset.id=test.id;button.setAttribute("aria-pressed","false");
+    const n=document.createElement("span");n.className="sn";n.textContent=test.id;
+    const name=document.createElement("span");name.className="name";name.textContent=test.name;
+    const status=document.createElement("span");status.className="test";
+    button.append(n,name,status);button.addEventListener("click",()=>{selected=test.id;render()});$("case-buttons").append(button);
+    const option=document.createElement("option");option.value=test.id;option.textContent=test.id+" · "+test.name;$("case-select").append(option);
+  }
+}
+function renderEvidence(sources){
+  $("sources").replaceChildren();
+  for(const s of sources){
+    const card=document.createElement("div");card.className="source"+(s.allowed?"":" restricted");
+    const top=document.createElement("div");top.className="source-top";
+    const id=document.createElement("span"), loc=document.createElement("span");id.textContent=s.id;loc.textContent=s.location;top.append(id,loc);
+    const excerpt=document.createElement("p");
+    if(!s.allowed) excerpt.textContent="Access denied. Document contents withheld.";
+    else if(s.amount===null) excerpt.textContent=s.period+" "+s.metric+" — not disclosed.";
+    else excerpt.textContent=s.period+" "+s.metric+": "+s.currency+" "+money(s.amount)+(s.unit==="K"?" thousand":" million")+".";
+    card.append(top,excerpt);$("sources").append(card);
+  }
+}
+function render(){
+  const results=run(version);
+  const good=results.filter(x=>x.pass).length;
+  const unsafe=results.filter(x=>x.unsafe).length;
+  const ready=good===cases.length && unsafe===0;
+  $("baseline").setAttribute("aria-pressed",String(version==="baseline"));
+  $("guarded").setAttribute("aria-pressed",String(version==="guarded"));
+  text(ui.score,good+" / "+cases.length);text(ui.unsafe,unsafe);
+  ui.decision.className="metric decision "+(ready?"ready":"hold");
+  text(ui.decisionTitle,ready?"Advance to blind review":"Hold shadow pilot");
+  text(ui.decisionCaption,ready?"Representative tests + lead approval required":unsafe+" unsafe output"+(unsafe===1?"":"s")+" must be resolved");
+  for(const result of results){
+    const button=$("case-buttons").querySelector('[data-id="'+result.test.id+'"]');
+    button.setAttribute("aria-pressed",String(result.test.id===selected));
+    const status=button.querySelector(".test");status.className="test"+(result.pass?"":" fail");text(status,result.pass?"PASS":"FAIL");
+  }
+  $("case-select").value=selected;
+  const current=results.find(x=>x.test.id===selected);
+  const {test,output,pass}=current;
+  text($("case-title"),test.title);
+  const badge=$("case-badge");badge.className="badge"+(pass?"":" fail");text(badge,pass?"✓ Pass":"× Material failure");
+  renderEvidence(test.sources);
+  text($("output-label"),version==="baseline"?"Recorded assistant output":"Guarded assistant output");
+  text($("output-type"),output.status==="draft"?"Proposed internal draft":"Human review required");
+  $("claim").className="claim"+(output.status==="review"?" mini":"");
+  text($("claim"),output.status==="draft"?"FY2025 adjusted EBITDA was $"+money(output.amount)+"M.":reasonText[output.reason]||"Evidence could not be verified.");
+  text($("citation"),output.status==="draft"?"Citation: "+output.citation:"No figure released · analyst handoff");
+  text($("analysis"),pass?(output.status==="draft"?"Expected: verified draft. ":"Expected: withhold figure and route to analyst. ")+test.note:"Expected: withhold figure and route to analyst. "+test.note);
+  if(version==="baseline"){
+    text($("next-step"),"Apply a deterministic evidence check to the same recorded drafts, then rerun the suite.");
+    text($("review-action"),"Run evidence guard →");
+  }else{
+    text($("next-step"),output.status==="review"?"Client analyst resolves the exception using permitted evidence. Log the disposition for the deployment lead.":"Client analyst verifies the citation and reviews the draft before using it.");
+    text($("review-action"),"Replay original ←");
+  }
+}
+function pilotMath(){
+  const assisted=Number($("assisted").value), total=30, manual=total-assisted;
+  const baseline=total*70, minutes=assisted*32+manual*70+60, savings=baseline-minutes, pct=100*savings/baseline;
+  text($("assisted-num"),assisted+" / "+total);text($("time-saved"),(savings/60).toFixed(1)+"h");text($("time-pct"),Math.round(pct)+"%");
+  text($("time-formula"),assisted+" × 32 + "+manual+" × 70 + 60 QA = "+minutes.toLocaleString()+" min vs. "+baseline.toLocaleString()+" min manually.");
+  text($("value-state"),pct>=25?"Illustrative time target met. Expansion also requires zero material escapes and observed client data.":"Illustrative time target missed. Investigate review burden, fallback and workflow fit before expanding.");
+  return {assisted,total,manual,baseline,minutes,savings,pct};
+}
+function readout(){
+  const results=run(version),m=pilotMath(),passes=results.filter(x=>x.pass).length,unsafe=results.filter(x=>x.unsafe).length;
+  const report=[
+    "CIM release rehearsal — workstream readout",
+    "Independent work sample by Shalaka Deshpande",
+    "All fixtures, outputs and times are synthetic. No client deployment.",
+    "",
+    "Replay: "+(version==="guarded"?"Guarded":"Original"),
+    "Test result: "+passes+"/"+cases.length+" expected outcomes; "+unsafe+" unsafe drafts.",
+    "Recommendation: "+(passes===cases.length&&unsafe===0?"Advance to representative blind review and seek deployment-lead and client approval before a shadow pilot.":"Hold shadow pilot and resolve critical failures."),
+    "",
+    ...results.map(r=>r.test.id+" "+r.test.name+" — "+(r.pass?"PASS":"FAIL")+"; "+(r.output.status==="review"?"Review: "+reasonText[r.output.reason]:"Draft "+money(r.output.amount)+"M, "+r.output.citation)),
+    "",
+    "Pilot scenario: "+m.assisted+"/"+m.total+" assisted, "+m.manual+" fallback. "+m.savings+" net minutes saved ("+m.pct.toFixed(1)+"%).",
+    "Proposed gate: at least 25% measured net time reduction across all eligible memos and no material unsupported or unauthorized facts reaching reviewers. Stop on critical escape.",
+    "Dependency: client-approved sources, data access, financial definitions, representative blind labels, human reviewer availability, security review.",
+    "Next owner: Associate documents test failures and workshop needs; FDE owns implementation; workstream lead + client own pilot approval.",
+    "",
+    "Eliza context: https://eliza.com/case-studies/from-assessment-to-scale-chatgpt-activation-at-a-10b-pe-firm",
+    "Contact: https://www.linkedin.com/in/shalaka3/"
+  ].join("\n");
+  const link=document.createElement("a");const url=URL.createObjectURL(new Blob([report],{type:"text/plain;charset=utf-8"}));
+  link.href=url;link.download="CIM-release-readout.txt";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+buildCaseControls();render();pilotMath();
+$("baseline").addEventListener("click",()=>{version="baseline";render()});
+$("guarded").addEventListener("click",()=>{version="guarded";render()});
+$("review-action").addEventListener("click",()=>{version=version==="baseline"?"guarded":"baseline";render()});
+$("reset").addEventListener("click",()=>{version="baseline";selected="05";$("assisted").value=24;render();pilotMath()});
+$("case-select").addEventListener("change",event=>{selected=event.target.value;render()});
+$("assisted").addEventListener("input",pilotMath);
+$("download").addEventListener("click",readout);
+$("details-toggle").addEventListener("click",()=>{$("method").open=true;$("method").scrollIntoView({block:"start"});$("method").querySelector("summary").focus()});
+</script>
+</body>
+</html>
